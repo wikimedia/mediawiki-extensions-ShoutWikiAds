@@ -1222,7 +1222,12 @@ google_color_url = ' . Html::encodeJsVar( $colorURLMsg->isDisabled() ? '002BB8' 
 			isset( $wgAdConfig['debug'] ) &&
 			$wgAdConfig['debug'] === false
 		) {
-			$text .= '<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>' . "\n";
+			$text .= Html::element( 'script', [
+				'async' => true,
+				'src' => 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-' .
+				$wgAdConfig['adsense-client'],
+				'crossorigin' => 'anonymous',
+			] ) . "\n";
 		}
 	}
 
